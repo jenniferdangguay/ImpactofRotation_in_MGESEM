@@ -1,0 +1,46 @@
+TITLE:
+Alignment with target rotation;
+DATA:
+FILE = "mlq_swls_data_cleaned.dat"; 
+VARIABLE:
+NAMES = country y1-y5 x1-x10; 
+USEVARIABLES = country x1-x10; 
+GROUPING = country(1 = austria, 2 = bosnia, 3 = croatia, 4 = serbia); 
+ANALYSIS:
+ROTATION = TARGET; RITERATIONS = 10000; RSTARTS = 30;
+ALIGNMENT = FIXED; ASTARTS = 30; 
+MODEL:
+! Factor loadings 
+F1 BY x1 x4 x5 x6 x9 x2~0 x3~0 x7~0 x8~0 x10~0 (*1);
+F2 BY x1~0 x4~0 x5~0 x6~0 x9~0 x2 x3 x7 x8 x10 (*1);
+! Residual covariances
+x4 with x9;
+
+MODEL bosnia:
+! Factor loadings 
+F1 BY x1 x4 x5 x6 x9 x2 x3~0 x7~0 x8~0 x10 (*1);
+F2 BY x1~0 x4~0 x5~0 x6~0 x9~0 x2 x3 x7 x8 x10 (*1);
+! Residual covariances 
+x3 with x7;
+x4 with x9@0;
+
+MODEL croatia:
+! Factor loadings 
+F1 BY x1 x4 x5 x6 x9 x2 x3~0 x7 x8~0 x10~0 (*1);
+F2 BY x1~0 x4~0 x5~0 x6~0 x9~0 x2 x3 x7 x8 x10 (*1);
+! Residual covariances 
+x7 with x10;
+x4 with x9@0;
+
+MODEL serbia:
+! Factor loadings 
+F1 BY x1 x4 x5 x6 x9 x2~0 x3 x7 x8~0 x10 (*1);
+F2 BY x1~0 x4~0 x5~0 x6~0 x9~0 x2 x3 x7 x8 x10 (*1);
+! Residual covariances 
+x7 with x10;
+x4 with x9@0;
+
+OUTPUT:
+ALIGN TECH1;
+SAVEDATA:
+RESULTS ARE alignment_mlq_target.csv;

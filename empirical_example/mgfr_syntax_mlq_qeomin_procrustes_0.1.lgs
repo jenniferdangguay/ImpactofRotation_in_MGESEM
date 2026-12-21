@@ -1,0 +1,46 @@
+//LG6.1//
+version = 6.1
+infile 'empirical_example\mlq_swls_data_cleaned.txt' delim = comma quote = double
+
+
+model
+title Model1;
+// Multigroup factor rotation using geomin and a weight of 0.1 on the agreement criterion
+options
+   algorithm 
+      tolerance=1e-008 emtolerance=0.01 emiterations=2500 nriterations=500;
+   startvalues
+      seed=0 sets=10 tolerance=1e-005 iterations=100 PCA;
+  missing  excludeall;
+  rotation geomin procrustes=0.1 delta=0.001 iterations=10000 sets=30;
+   output      
+      parameters=effect standarderrors classification iterationdetails Write 'empirical_example\mgfr_result_mlq_geomin_procrustes_0.1.csv' WriteParameters 'empirical_example\mgfr_parameter_mlq_geomin_procrustes_0.1.csv';
+variables
+   independent country nominal;
+   dependent x1 continuous, x2 continuous, x3 continuous, x4 continuous, x5 continuous, x6 continuous, x7 continuous, x8 continuous, x9 continuous, x10 continuous;
+   latent
+      F1  continuous,
+      F2  continuous;
+equations
+   // factor variances per group 
+   F1 | country;
+   F2 | country;
+   // factor covariances per group 
+   F1 <-> F2 | country;
+   // item intercepts and loadings per group 
+   x1-x10 <- 1 | country + F1 | country + F2 | country;
+   // item residual variances per group 
+   x1-x10 | country;
+   // item residual covariances in specific groups 
+   (a)x7 <-> x10 | country;
+   (b)x4 <-> x9 | country;
+   (c)x3 <-> x7 | country;
+   a[1] = 0;
+   a[2] = 0;
+   b[2] = 0;
+   b[3] = 0;
+   b[4] = 0;
+   c[1] = 0;
+   c[3] = 0;
+   c[4] = 0;
+end model
