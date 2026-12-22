@@ -1,3 +1,5 @@
+# helper functions used for the simulation studies 
+
 # ------------------------------------------------------------
 # function to transform a character matrix into numeric 
 # ------------------------------------------------------------

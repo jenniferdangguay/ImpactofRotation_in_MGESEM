@@ -15,6 +15,8 @@
 #' OUTPUT 
 #' @returns `do_efa()` returns the model fit 
 
+library(lavaan)          # version 0.7-3
+
 do_efa <- function(data, lambda, ngroups, nfactors, nitems, rotation, rotation.args = list(geomin.epsilon = 0.001, rstarts = 30)){
   
   G <- ngroups   # number of groups 
