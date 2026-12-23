@@ -1,5 +1,7 @@
-# This script is used to conduct the simulation study for MG-CFA, MG-EFA and
-# MG-A. Note that for these methods it was possible to run the simulation on a
+# This script is used to conduct the simulation studies for MG-CFA, MG-EFA and
+# MG-A (based on equal and unequal group sizes).
+
+# Note that for these methods it was possible to run the simulation on a
 # high performance computer (HPC) but not for MG-FR. A separate script was used
 # for MG-FR.
 
@@ -69,6 +71,7 @@ dir.create("result/HPC/")
 dir.create("temp_cfa")
 dir.create("temp_efa")
 dir.create("temp_alignment")
+
 
 for(d in 1:nrow(conds)){ #d_min:d_max){
   try({
