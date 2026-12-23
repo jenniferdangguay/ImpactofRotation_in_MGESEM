@@ -19,7 +19,8 @@ source('empirical_example/helper_functions.R')
 MLQ.data <- read.table("empirical_example/Study4MLQinvariance.txt", header = F)
 colnames(MLQ.data) <- c("country", paste0("x", 1:10))
  
-# read data from Satisfaction with Life scale (SWLS) from Jovanović et al. (2025) and rename the items as "y1" ... "y5"
+# read data from Satisfaction with Life scale (SWLS) from Jovanović et al. (2025) (the link to the data on OSF can be found in the manuscript: https://doi.org/10.1177/10731911241304223 )
+# rename the items as "y1" ... "y5"
 SWLS.data <- read.table("empirical_example/swls.txt", header = F)
 colnames(SWLS.data) <- c("country", paste0("y", 1:5))
  
