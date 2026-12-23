@@ -1,0 +1,39 @@
+//LG6.1//
+version = 6.1
+infile 'temp_mgfr\{{data.file}}' delim = comma quote = double
+
+
+model
+title Model1;
+// data from the simulation study
+options
+   algorithm 
+      tolerance=1e-008 emtolerance=0.01 emiterations=2500 nriterations=500;
+   startvalues
+      seed={{seed}} sets=10 tolerance=1e-005 iterations=100 PCA;
+   missing includeall;
+   rotation {{rotation}}='temp_mgfr\{{target.file}}' procrustes={{weight}} {{delta}} iterations={{max.iter}} sets={{rstarts}};
+   output      
+      parameters=effect standarderrors classification iterationdetails Write 'temp_mgfr\{{results.file}}' WriteParameters 'temp_mgfr\{{param.file}}';
+variables
+   independent group nominal;
+   dependent (x1 - x20) continuous;
+   latent
+      F1  continuous,
+      F2  continuous,
+      F3  continuous, 
+      F4  continuous;
+equations
+   F1 | group;
+   F2 | group;
+   F3 | group; 
+   F4 | group;
+   F1 <-> F2 | group;
+   F1 <-> F3 | group;
+   F1 <-> F4 | group;
+   F2 <-> F3 | group;
+   F2 <-> F4 | group;
+   F3 <-> F4 | group;
+   x1 - x20 <- 1 | group + F1 | group + F2 | group + F3 | group + F4 | group;
+   x1 - x20 | group;
+end model
